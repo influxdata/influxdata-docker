@@ -327,7 +327,7 @@ function wait_for_influxd () {
         sleep 1
         log info "pinging influxd..." ping_attempt ${ping_count}
         ping_count=$((ping_count+1))
-        if influx ping &> /dev/null; then
+        if curl -sf "${INFLUX_HOST}/ready" &> /dev/null; then
             log info "got response from influxd, proceeding" total_pings ${ping_count}
             return
         fi
