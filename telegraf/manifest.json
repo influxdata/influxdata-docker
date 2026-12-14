@@ -6,9 +6,9 @@
     "Jeffrey Smith <jsmith@influxdata.com> (@jeffreyssmith2nd)"
   ],
   "versions": [
-    "1.38",
     "1.39",
-    "1.40"
+    "1.40",
+    "1.41"
   ],
   "architectures": [
     "amd64",
@@ -25,12 +25,13 @@
     },
     {
       "name": "scratch",
-      "versions": [
-        "1.40"
-      ],
       "architectures": [
         "amd64",
         "arm64v8"
+      ],
+      "versions": [
+        "1.40",
+        "1.41"
       ]
     }
   ]

@@ -1,10 +1,10 @@
 FROM alpine:3.23
 
 RUN echo 'hosts: files dns' >> /etc/nsswitch.conf
-RUN apk add --no-cache iputils ca-certificates net-snmp-tools procps lm_sensors tzdata setpriv libcap && \
+RUN apk add --no-cache iputils ca-certificates net-snmp-tools procps lm_sensors tzdata setpriv libcap tini && \
     update-ca-certificates
 
-ENV TELEGRAF_VERSION 1.38.4
+ENV TELEGRAF_VERSION 1.41.0
 
 RUN ARCH= && \
     case "$(apk --print-arch)" in \
@@ -42,5 +42,5 @@ RUN ARCH= && \
 EXPOSE 8125/udp 8092/udp 8094
 
 COPY entrypoint.sh /entrypoint.sh
-ENTRYPOINT ["/entrypoint.sh"]
+ENTRYPOINT ["/sbin/tini", "--", "/entrypoint.sh"]
 CMD ["telegraf"]
